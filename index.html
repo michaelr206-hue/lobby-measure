@@ -197,7 +197,7 @@ function secLines(s){
   return out;
 }
 function roomAny(r){
-  if($$('.sec[data-room="'+r+'"] [data-k]').some(function(i){return val(i)})) return true;
+  if($$('.sec[data-room="'+r+'"] [data-k]').some(function(i){return i.getAttribute('data-k')!=='r'+r+'_loc' && val(i)})) return true;
   for(var k in st.r){ if(k.indexOf('r'+r+'_')===0 && (st.r[k]||[]).some(function(rec){ for(var x in rec){ if(rec[x]) return true; } return false; })) return true; }
   return false;
 }
@@ -218,7 +218,7 @@ function summary(){
   });
   progress(); L.push('');
   L.push(missN?('מידות חובה שחסרות (בחדרים שמולאו ובפרטים הכלליים): '+missN):'כל מידות החובה בחדרים שמולאו – מולאו.');
-  if(emptyRooms.length) L.push('חדרים שלא מולאו בכלל: '+emptyRooms.join(', '));
+  if(emptyRooms.length) L.push('חדרים שעוד לא נמדדו: '+emptyRooms.map(function(x){return 'חדר '+x}).join(', '));
   L.push('התמונות נשלחות בנפרד בוואטסאפ.');
   return L.map(function(x){return x?'\u200F'+x:x}).join('\n');
 }
